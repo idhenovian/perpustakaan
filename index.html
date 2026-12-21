@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan Digital - SD Negeri Cancung 1 Bubulan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: white;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+    }
+    header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.3rem; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+    
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+    
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .controls input, .controls select {
+      padding: 0.7rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .controls input { flex: 1; min-width: 220px; }
+    .controls input:focus, .controls select:focus { border-color: var(--primary); }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #f1f5f9;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+    
+    .cover {
+      height: 180px;
+      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      overflow: hidden;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+    .badges { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge.jenjang { background: #fef3c7; color: #b45309; }
+    .badge.kategori { background: #ccfbf1; color: #0f766e; }
+    
+    .card h3 { font-size: 1rem; margin-bottom: 0.3rem; line-height: 1.3; }
+    .card p.author { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    
+    .actions { margin-top: auto; display: flex; gap: 0.5rem; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-read { background: var(--primary); color: white; }
+    .btn-read:hover { background: #0d5e58; }
+    .btn-log { background: #fef3c7; color: #b45309; }
+    .btn-log:hover { background: #fde68a; }
+    
+    /* Modal Jurnal Baca */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--primary); }
+    .modal label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 0.7rem; margin-bottom: 0.2rem; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
+    }
+    .modal-actions { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
+    
+    #statusMsg { text-align: center; padding: 2rem; color: var(--muted); }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Perpustakaan Digital</h1>
+    <p>SD Negeri Cancung 1 Bubulan — Katalog Literasi & Buku Resmi</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Cari judul buku atau penulis...">
+      <select id="filterKategori">
+        <option value="">Semua Kategori</option>
+        <option value="Buku Teks">Buku Teks</option>
+        <option value="Cerita Anak">Cerita Anak</option>
+        <option value="Komik Edukasi">Komik Edukasi</option>
+        <option value="Non-Fiksi">Non-Fiksi</option>
+      </select>
+      <select id="filterJenjang">
+        <option value="">Semua Kelas</option>
+        <option value="Kelas 1">Kelas 1</option>
+        <option value="Kelas 2">Kelas 2</option>
+        <option value="Kelas 3">Kelas 3</option>
+        <option value="Kelas 4">Kelas 4</option>
+        <option value="Kelas 5">Kelas 5</option>
+        <option value="Kelas 6">Kelas 6</option>
+        <option value="Semua">Semua Jenjang</option>
+      </select>
+    </div>
+
+    <div id="statusMsg">Memuat koleksi buku...</div>
+    <div class="grid" id="bookGrid"></div>
+  </div>
+
+  <!-- Modal Jurnal Baca -->
+  <div class="modal-bg" id="jurnalModal">
+    <div class="modal">
+      <h2>Isi Jurnal Baca</h2>
+      <p style="font-size:0.85rem; color:#64748b;" id="modalJudulBuku"></p>
+      <form id="jurnalForm">
+        <input type="hidden" id="inputJudul">
+        <label>Nama Lengkap Siswa</label>
+        <input type="text" id="inputNama" required placeholder="Contoh: Budi Santoso">
+        <label>Kelas</label>
+        <select id="inputKelas" required>
+          <option value="Kelas 1">Kelas 1</option>
+          <option value="Kelas 2">Kelas 2</option>
+          <option value="Kelas 3">Kelas 3</option>
+          <option value="Kelas 4">Kelas 4</option>
+          <option value="Kelas 5">Kelas 5</option>
+          <option value="Kelas 6">Kelas 6</option>
+        </select>
+        <label>Pesan Moral / Kesimpulan Singkat</label>
+        <textarea id="inputKesimpulan" rows="3" required placeholder="Tulis 1 kalimat yang kamu pelajari..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn" style="background:#e2e8f0;" onclick="tutupModal()">Batal</button>
+          <button type="submit" class="btn btn-read" id="btnKirim">Simpan Jurnal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Perpustakaan Digital SD Negeri Cancung 1 Bubulan • Sumber: SIBI, Budi Kemendikbud & Let's Read
+  </footer>
+
+  <script>
+    // GANTI DENGAN URL WEB APP APPS SCRIPT BAPAK
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyl4NYmLkGgzwDOymQ8kFXW36wxfZZsm37YrXIdxgStXI33uc4Adaiy-yW3_QPEluFQJw/execK";
+    
+    let allBooks = [];
+    const grid = document.getElementById('bookGrid');
+    const statusMsg = document.getElementById('statusMsg');
+
+    // Data contoh sementara sebelum URL Apps Script dipasang
+    const sampleBooks = [
+      { judul: "Bahasa Indonesia: Aku Bisa!", penulis: "Kemendikbudristek", kategori: "Buku Teks", jenjang: "Kelas 1", cover: "", link: "https://buku.kemdikbud.go.id" },
+      { judul: "Koleksi Buku Cerita Anak", penulis: "Budi Kemendikbud", kategori: "Cerita Anak", jenjang: "Semua", cover: "", link: "https://budi.kemdikbud.go.id" },
+      { judul: "Cerita Bergambar Nusantara", penulis: "Let's Read Asia", kategori: "Cerita Anak", jenjang: "Kelas 3", cover: "", link: "https://www.letsreadasia.org" }
+    ];
+
+    async function loadBooks() {
+      if (SCRIPT_URL === "URL_APPS_SCRIPT_BAPAK") {
+        allBooks = sampleBooks;
+        statusMsg.style.display = 'none';
+        renderBooks(allBooks);
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL);
+        allBooks = await res.json();
+        statusMsg.style.display = 'none';
+        renderBooks(allBooks);
+      } catch (err) {
+        statusMsg.innerText = "Gagal memuat katalog buku. Periksa URL Apps Script.";
+      }
+    }
+
+    function renderBooks(books) {
+      grid.innerHTML = '';
+      if (books.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b;">Buku tidak ditemukan.</p>';
+        return;
+      }
+      books.forEach(b => {
+        const coverHtml = b.cover 
+          ? `<img src="${b.cover}" alt="${b.judul}" loading="lazy">` 
+          : `<span>${b.judul}</span>`;
+        
+        grid.innerHTML += `
+          <div class="card">
+            <div class="cover">${coverHtml}</div>
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge kategori">${b.kategori}</span>
+                <span class="badge jenjang">${b.jenjang}</span>
+              </div>
+              <h3>${b.judul}</h3>
+              <p class="author">${b.penulis}</p>
+              <div class="actions">
+                <a href="${b.link}" target="_blank" rel="noopener" class="btn btn-read">Baca</a>
+                <button class="btn btn-log" onclick="bukaModal('${b.judul.replace(/'/g, "\\'")}')">Jurnal</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterData() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const kat = document.getElementById('filterKategori').value;
+      const jen = document.getElementById('filterJenjang').value;
+
+      const filtered = allBooks.filter(b => {
+        const matchQ = b.judul.toLowerCase().includes(q) || b.penulis.toLowerCase().includes(q);
+        const matchKat = kat === "" || b.kategori === kat;
+        const matchJen = jen === "" || b.jenjang === jen;
+        return matchQ && matchKat && matchJen;
+      });
+      renderBooks(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterData);
+    document.getElementById('filterKategori').addEventListener('change', filterData);
+    document.getElementById('filterJenjang').addEventListener('change', filterData);
+
+    // Logika Modal Jurnal
+    function bukaModal(judul) {
+      document.getElementById('modalJudulBuku').innerText = "Buku: " + judul;
+      document.getElementById('inputJudul').value = judul;
+      document.getElementById('jurnalModal').style.display = 'flex';
+    }
+    function tutupModal() {
+      document.getElementById('jurnalModal').style.display = 'none';
+    }
+
+    document.getElementById('jurnalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (SCRIPT_URL === "URL_APPS_SCRIPT_BAPAK") {
+        alert("Mode demo: Pasang URL Apps Script dulu untuk menyimpan ke Google Sheets.");
+        tutupModal();
+        return;
+      }
+      const btn = document.getElementById('btnKirim');
+      btn.innerText = "Menyimpan...";
+      btn.disabled = true;
+
+      const payload = {
+        nama: document.getElementById('inputNama').value,
+        kelas: document.getElementById('inputKelas').value,
+        judul: document.getElementById('inputJudul').value,
+        kesimpulan: document.getElementById('inputKesimpulan').value
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify(payload)
+        });
+        alert("Jurnal baca berhasil disimpan! Hebat sekali!");
+        document.getElementById('jurnalForm').reset();
+        tutupModal();
+      } catch (err) {
+        alert("Gagal menyimpan jurnal.");
+      } finally {
+        btn.innerText = "Simpan Jurnal";
+        btn.disabled = false;
+      }
+    });
+
+    loadBooks();
+  </script>
+</body>
+</html>
