@@ -4,115 +4,308 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Perpustakaan Digital - SD Negeri Cancung 1 Bubulan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0f766e;
-      --primary-light: #14b8a6;
-      --accent: #f59e0b;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --primary-bright: #14b8a6;
+      --sky: #0284c7;
+      --amber: #f59e0b;
+      --coral: #f97316;
+      --pink: #ec4899;
       --text: #1e293b;
       --muted: #64748b;
+      --card: #ffffff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    h1, h2, h3, .btn, .badge-hero {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Background ceria ramah anak: dominan putih lembut dengan pola titik & gradasi pastel */
+    body {
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(rgba(20, 184, 166, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(245, 158, 11, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #e0f2fe 0%, #f8fafc 32%, #fef9c3 68%, #f0fdfa 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      background-position: 0 0, 18px 18px, 0 0;
+      background-attachment: fixed;
+    }
+
+    /* Header Ceria + Dekorasi Melayang + Gelombang Bawah */
     header {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      position: relative;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 55%, #10b981 100%);
       color: white;
-      padding: 2rem 1.2rem;
+      padding: 2.6rem 1.2rem 4.2rem;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+      overflow: hidden;
     }
-    header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.3rem; }
-    header p { font-size: 0.95rem; opacity: 0.9; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+    .deco {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.25;
+      user-select: none;
+      pointer-events: none;
+      animation: float 4.5s ease-in-out infinite;
+    }
+    .deco.d1 { top: 18px; left: 6%; animation-delay: 0s; }
+    .deco.d2 { top: 26px; right: 8%; font-size: 2.5rem; animation-delay: 1s; }
+    .deco.d3 { bottom: 52px; left: 12%; font-size: 1.8rem; animation-delay: 2s; }
+    .deco.d4 { bottom: 58px; right: 14%; font-size: 2rem; animation-delay: 0.5s; }
 
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge-hero {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      backdrop-filter: blur(4px);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 1;
+    }
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 44px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: -1.6rem auto 0;
+      padding: 0 1rem 2rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Kotak Pencarian & Filter */
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-      margin-bottom: 1.5rem;
-      background: var(--card);
-      padding: 1rem;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 1.6rem;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 1.1rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.1);
+      border: 2px solid #e0f2fe;
     }
-    .controls input, .controls select {
-      padding: 0.7rem 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      background: #ffffff;
-    }
-    .controls input { flex: 1; min-width: 220px; }
-    .controls input:focus, .controls select:focus { border-color: var(--primary); }
 
+    .controls input, .controls select {
+      padding: 0.78rem 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .controls input { flex: 1; min-width: 220px; }
+    .controls input:focus, .controls select:focus {
+      border-color: var(--primary-bright);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+    }
+
+    .book-count {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Grid & Kartu Buku */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1.4rem;
     }
+
     .card {
       background: var(--card);
-      border-radius: 14px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: 1px solid #f1f5f9;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: 2px solid #f1f5f9;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.16);
+      border-color: #99f6e4;
+    }
 
     .cover {
-      height: 180px;
-      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+      height: 185px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1rem;
-      font-weight: 700;
-      color: var(--primary);
+      padding: 1.2rem;
+      color: #ffffff;
+      position: relative;
       overflow: hidden;
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; }
 
-    .card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
-    .badges { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #334155;
+    .cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .badge.jenjang { background: #fef3c7; color: #b45309; }
+
+    .cover-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.45rem;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
+    }
+
+    .cover-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Warna gradasi sampul otomatis */
+    .bg-0 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .bg-1 { background: linear-gradient(135deg, #10b981, #0f766e); }
+    .bg-2 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .bg-3 { background: linear-gradient(135deg, #ec4899, #9333ea); }
+    .bg-4 { background: linear-gradient(135deg, #14b8a6, #0284c7); }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+    }
     .badge.kategori { background: #ccfbf1; color: #0f766e; }
+    .badge.jenjang { background: #fef3c7; color: #b45309; }
 
-    .card h3 { font-size: 1rem; margin-bottom: 0.3rem; line-height: 1.3; }
-    .card p.author { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
 
-    .actions { margin-top: auto; display: flex; gap: 0.5rem; }
+    .card p.author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.55rem;
+    }
+
     .btn {
       flex: 1;
       text-align: center;
-      padding: 0.6rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 0.65rem 0.7rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      transition: transform 0.12s, filter 0.15s;
     }
-    .btn-read { background: var(--primary); color: white; }
-    .btn-read:hover { background: #0d5e58; }
-    .btn-log { background: #fef3c7; color: #b45309; }
+    .btn:active { transform: scale(0.96); }
+    .btn-read {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      box-shadow: 0 4px 10px rgba(20, 184, 166, 0.28);
+    }
+    .btn-read:hover { filter: brightness(1.06); }
+    .btn-log {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1.5px solid #fde68a;
+    }
     .btn-log:hover { background: #fde68a; }
 
     /* Modal Jurnal Baca */
@@ -120,58 +313,104 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
       align-items: center;
       justify-content: center;
       padding: 1rem;
       z-index: 100;
     }
+
     .modal {
       background: white;
-      padding: 1.5rem;
-      border-radius: 16px;
+      padding: 1.6rem;
+      border-radius: 22px;
       width: 100%;
-      max-width: 420px;
-      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+      max-width: 430px;
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.22);
+      border: 3px solid #ccfbf1;
     }
-    .modal h2 { font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--primary); }
-    .modal label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 0.7rem; margin-bottom: 0.2rem; }
-    .modal input, .modal select, .modal textarea {
-      width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
-    }
-    .modal-actions { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
 
-    #statusMsg { text-align: center; padding: 2rem; color: var(--muted); }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.82rem; color: var(--muted); }
+    .modal h2 { font-size: 1.35rem; margin-bottom: 0.3rem; color: var(--primary); }
+    .modal label { display: block; font-size: 0.88rem; font-weight: 700; margin-top: 0.75rem; margin-bottom: 0.25rem; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .modal input:focus, .modal select:focus, .modal textarea:focus {
+      border-color: var(--primary-bright);
+    }
+    .modal-actions { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+
+    #statusMsg {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem 2.2rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.75rem; }
+      .deco { font-size: 1.6rem; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Perpustakaan Digital</h1>
-    <p>SD Negeri Cancung 1 Bubulan — Katalog Literasi & Buku Resmi</p>
+    <span class="deco d1">📚</span>
+    <span class="deco d2">⭐</span>
+    <span class="deco d3">🚀</span>
+    <span class="deco d4">🎨</span>
+
+    <div class="hero-content">
+      <div class="badge-hero">✨ Ayo Membaca & Berpetualang! ✨</div>
+      <h1>Perpustakaan Digital</h1>
+      <p>SD Negeri Cancung 1 Bubulan — Katalog Literasi & Buku Cerita Seru</p>
+    </div>
+
+    <div class="wave">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,24 C240,64 480,0 720,28 C960,56 1200,8 1440,32 L1440,60 L0,60 Z" fill="#f8fafc" fill-opacity="0.9"></path>
+      </svg>
+    </div>
   </header>
 
   <div class="container">
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Cari judul buku atau penulis...">
+      <input type="text" id="searchInput" placeholder="🔍 Cari judul buku atau penulis...">
       <select id="filterKategori">
         <option value="">Semua Kategori</option>
       </select>
       <select id="filterJenjang">
-        <option value="">Semua Kelas</option>
+        <option value="">Semua Kelas / Jenjang</option>
       </select>
     </div>
 
-    <div id="statusMsg">Memuat koleksi buku...</div>
+    <div class="book-count" id="bookCount"></div>
+    <div id="statusMsg">Memuat rak buku seru... 📖</div>
     <div class="grid" id="bookGrid"></div>
   </div>
 
   <!-- Modal Jurnal Baca -->
   <div class="modal-bg" id="jurnalModal">
     <div class="modal">
-      <h2>Isi Jurnal Baca</h2>
-      <p style="font-size:0.85rem; color:#64748b;" id="modalJudulBuku"></p>
+      <h2>📝 Isi Jurnal Baca</h2>
+      <p style="font-size:0.88rem; color:#64748b; font-weight:600;" id="modalJudulBuku"></p>
       <form id="jurnalForm">
         <input type="hidden" id="inputJudul">
         <label>Nama Lengkap Siswa</label>
@@ -186,9 +425,9 @@
           <option value="Kelas 6">Kelas 6</option>
         </select>
         <label>Pesan Moral / Kesimpulan Singkat</label>
-        <textarea id="inputKesimpulan" rows="3" required placeholder="Tulis 1 kalimat yang kamu pelajari..."></textarea>
+        <textarea id="inputKesimpulan" rows="3" required placeholder="Tulis 1 kalimat seru yang kamu pelajari..."></textarea>
         <div class="modal-actions">
-          <button type="button" class="btn" style="background:#e2e8f0;" onclick="tutupModal()">Batal</button>
+          <button type="button" class="btn" style="background:#e2e8f0; color:#334155;" onclick="tutupModal()">Batal</button>
           <button type="submit" class="btn btn-read" id="btnKirim">Simpan Jurnal</button>
         </div>
       </form>
@@ -205,6 +444,7 @@
     let allBooks = [];
     const grid = document.getElementById('bookGrid');
     const statusMsg = document.getElementById('statusMsg');
+    const bookCount = document.getElementById('bookCount');
 
     const sampleBooks = [
       { judul: "Kawih Kinarsih", penulis: "Budi Kemendikdasmen", kategori: "Cerita Rakyat", jenjang: "SD", cover: "", link: "https://budi.kemendikdasmen.go.id/bacabuku/digital/kawih-kinarsih" },
@@ -223,6 +463,17 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function getCategoryIcon(kategori) {
+      const k = String(kategori || "").toLowerCase();
+      if (k.includes("rakyat")) return "🏯";
+      if (k.includes("petualang")) return "🚀";
+      if (k.includes("komik")) return "💬";
+      if (k.includes("teks")) return "📘";
+      if (k.includes("anak") || k.includes("dongeng")) return "🧸";
+      if (k.includes("sains") || k.includes("non")) return "🔬";
+      return "📖";
     }
 
     function populateFilters(books) {
@@ -270,21 +521,26 @@
 
     function renderBooks(books) {
       grid.innerHTML = '';
+      bookCount.innerText = books.length > 0 ? `Menampilkan ${books.length} buku seru siap dibaca!` : '';
+
       if (books.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b;">Buku tidak ditemukan.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b; font-weight:700; padding:2rem;">Yah, buku tidak ditemukan. Coba kata kunci lain ya!</p>';
         return;
       }
-      books.forEach(b => {
+
+      books.forEach((b, idx) => {
         const judulSafe = escapeHtml(b.judul);
         const penulisSafe = escapeHtml(b.penulis);
         const kategoriSafe = escapeHtml(b.kategori);
         const jenjangSafe = escapeHtml(b.jenjang);
         const finalLink = sanitizeUrl(b.link);
         const finalCover = b.cover ? sanitizeUrl(b.cover) : "";
+        const icon = getCategoryIcon(b.kategori);
+        const colorClass = `bg-${idx % 5}`;
 
         const coverHtml = finalCover && finalCover !== "#"
           ? `<img src="${escapeHtml(finalCover)}" alt="${judulSafe}" loading="lazy">`
-          : `<span>${judulSafe}</span>`;
+          : `<div class="cover-icon">${icon}</div><div class="cover-title">${judulSafe}</div>`;
 
         const safeJsTitle = String(b.judul || "")
           .replace(/\\/g, "\\\\")
@@ -293,17 +549,17 @@
 
         grid.innerHTML += `
           <div class="card">
-            <div class="cover">${coverHtml}</div>
+            <div class="cover ${colorClass}">${coverHtml}</div>
             <div class="card-body">
               <div class="badges">
-                <span class="badge kategori">${kategoriSafe}</span>
+                <span class="badge kategori">${icon} ${kategoriSafe}</span>
                 <span class="badge jenjang">${jenjangSafe}</span>
               </div>
               <h3>${judulSafe}</h3>
               <p class="author">${penulisSafe}</p>
               <div class="actions">
-                <a href="${escapeHtml(finalLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-read">Baca</a>
-                <button type="button" class="btn btn-log" onclick="bukaModal('${safeJsTitle}')">Jurnal</button>
+                <a href="${escapeHtml(finalLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-read">📖 Baca</a>
+                <button type="button" class="btn btn-log" onclick="bukaModal('${safeJsTitle}')">✏️ Jurnal</button>
               </div>
             </div>
           </div>
